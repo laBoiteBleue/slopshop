@@ -40,12 +40,12 @@ jxl-oxide = { version = "0.12.6", default-features = false, features = ["rayon"]
 # feature (fearless_simd, MIT OR Apache-2.0) speeds up the wavelet and color transforms. Its
 # `image` feature (an `image` integration and moxcms) is left out: we read the components.
 # OpenJPEG declared itself unmaintained in 2026.
-hayro-jpeg2000 = { version = "0.4.0", default-features = false, features = ["simd"] }
+hayro-jpeg2000 = { version = "0.5.0", default-features = false, features = ["simd"] }
 # PDF import: hayro (MIT OR Apache-2.0), pure Rust, `forbid(unsafe)`, the rasterizer named in
 # the formats plan (MuPDF, Poppler and Ghostscript are GPL/AGPL; PDFium would be C++). Default
 # features: the 14 standard fonts and the predefined CMaps, embedded, for files that do not
 # embed theirs. Brings the Linebender stack (vello_cpu, skrifa, kurbo), all MIT OR Apache-2.0.
-hayro = "0.8.0"
+hayro = "0.9.0"
 # - its pixmaps as bytes without a copy; already in the tree through hayro.
 bytemuck = { version = "1.25.2", features = ["extern_crate_alloc"] }
 # AVIF import: rav1d (BSD-2-Clause), the Rust port of dav1d, without its assembly (which needs
@@ -80,7 +80,7 @@ image-webp = "=0.2.4"
 # Lossy WebP export (ADR 0010): libwebp (C, BSD-3-Clause), built with `cc`, no system library.
 # No pure-Rust lossy encoder is usable. Called from our `export::webp::ffi` module only, the one
 # `unsafe` module of this crate. Default features kept: they enable libwebp's threads.
-libwebp-sys = "=0.14.4"
+libwebp-sys = "=0.14.5"
 # Document files (.slop, ADR 0009):
 # - tile identity and integrity (content addressing): std has no cryptographic hash, and
 #   xxh3's collisions can be crafted. Default build (SIMD through cc).
@@ -101,7 +101,7 @@ dicom-object = { version = "0.10", default-features = false }
 dicom-pixeldata = { version = "0.10", default-features = false, features = ["native", "rayon"] }
 dicom-dictionary-std = "0.10"
 dicom-core = "0.10"
-resvg = "0.48"
+resvg = "0.50"
 # JPEG 2000 export: openjp2 (BSD-2-Clause), the Rust port of OpenJPEG 2.5, no C toolchain;
 # used through its safe Rust API only (no `unsafe` in our code). hayro-jpeg2000 only decodes.
 # `std` is required (the crate does not build without it); `file-io` gives the safe file

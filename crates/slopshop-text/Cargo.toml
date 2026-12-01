@@ -15,9 +15,9 @@ publish = false
 # fontique reads Linux's fonts through fontconfig, loaded at run time (no link-time library).
 [dependencies]
 slopshop-core.workspace = true
-parley = { version = "0.12.0", default-features = false, features = ["std", "system"] }
-fontique = { version = "0.12.0", default-features = false, features = ["std", "system", "fontconfig-dlopen"] }
-skrifa = { version = "0.44.0", default-features = false, features = ["std"] }
+parley = { version = "0.13.0", default-features = false, features = ["std", "system"] }
+fontique = { version = "0.13.0", default-features = false, features = ["std", "system", "fontconfig-dlopen"] }
+skrifa = { version = "0.49.0", default-features = false, features = ["std"] }
 
 [lints]
 workspace = true
